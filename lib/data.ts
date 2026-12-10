@@ -221,9 +221,9 @@ export const school_project = [
 ];
 
 export const timeline = [
-  { date: "2022", title: "Obtention du bac", detail: "Validation du baccalauréat et orientation vers l'informatique." },
-  { date: "2022 - 2024", title: "Classe préparatoire intégrée", detail: "Parcours prépa intégré avec option informatique." },
-  { date: "2025 - 2027", title: "Cycle ingénieur Systèmes & Réseaux", detail: "Spécialisation systèmes et réseaux avec option cybersécurité." },
+  { date: "2019 - 2022", title: "Baccalauréat général", detail: "Spécialités mathématiques et informatique, Lycée Thomas Hélye (Cherbourg)." },
+  { date: "2022 - 2024", title: "Classe préparatoire intégrée", detail: "Prépa intégrée option informatique au CESI Caen." },
+  { date: "2024 - 2027", title: "Cycle ingénieur Systèmes & Réseaux", detail: "CESI Caen, majeure Réseaux & Cybersécurité. Stage de fin d'études à partir de février 2027." },
   { date: "2027 - ...", title: "En construction", detail: "La suite du parcours est en construction." },
 ];
 
