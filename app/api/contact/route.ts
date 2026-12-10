@@ -16,6 +16,14 @@ type TurnstileVerifyResponse = {
   'error-codes'?: string[];
 };
 
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 const isValidEmail = (email: string) => {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 };
@@ -132,15 +140,15 @@ export async function POST(request: Request) {
       from: smtpUser,
       replyTo: email,
       to: smtpUser,
-      subject: `[Contact Site] ${subject}`,
+      subject: `[Contact Site] ${subject.replace(/[\r\n]+/g, ' ')}`,
       text: `Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
       html: `
         <h2>Nouveau message depuis le site</h2>
-        <p><strong>Nom :</strong> ${name}</p>
-        <p><strong>Email :</strong> ${email}</p>
-        <p><strong>Sujet :</strong> ${subject}</p>
+        <p><strong>Nom :</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email :</strong> ${escapeHtml(email)}</p>
+        <p><strong>Sujet :</strong> ${escapeHtml(subject)}</p>
         <p><strong>Message :</strong></p>
-        <p>${message.replace(/\n/g, '<br/>')}</p>
+        <p>${escapeHtml(message).replace(/\n/g, '<br/>')}</p>
       `,
     });
 

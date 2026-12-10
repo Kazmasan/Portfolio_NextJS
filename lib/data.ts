@@ -219,3 +219,12 @@ export const school_project = [
     tools: ["Arduino", "Raspberry Pi", "Extension Google", "QR code", "Python"]
   }
 ];
+
+export const timeline = [
+  { date: "2022", title: "Obtention du bac", detail: "Validation du baccalauréat et orientation vers l'informatique." },
+  { date: "2022 - 2024", title: "Classe préparatoire intégrée", detail: "Parcours prépa intégré avec option informatique." },
+  { date: "2025 - 2027", title: "Cycle ingénieur Systèmes & Réseaux", detail: "Spécialisation systèmes et réseaux avec option cybersécurité." },
+  { date: "2027 - ...", title: "En construction", detail: "La suite du parcours est en construction." },
+];
+
+export type Project = (typeof project)[number];

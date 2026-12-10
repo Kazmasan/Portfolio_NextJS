@@ -1,300 +1,146 @@
-// app/page.tsx
-"use client";
-
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-import { personalInfo, skills, project, school_project } from '@/lib/data';
+import Link from 'next/link';
+import { ArrowRight, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { personalInfo, skills, project, school_project, timeline } from '@/lib/data';
 import ProjectCard from '@/components/ProjectCard';
-import {
-  Download,
-  ArrowRight,
-} from 'lucide-react';
+
+const byNewest = <T extends { id: number }>(list: T[]) => [...list].sort((a, b) => b.id - a.id);
+
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="border-t border-zinc-200 py-14 dark:border-zinc-800">
+      <h2 className="mb-6 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{title}</h2>
+      {children}
+    </section>
+  );
+}
 
 export default function Home() {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [isProjectsOverlayOpen, setIsProjectsOverlayOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const windowHeight = window.innerHeight;
-
-      const progress = Math.min(scrollPosition / windowHeight, 1);
-      setScrollProgress(progress);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = isProjectsOverlayOpen ? 'hidden' : '';
-
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isProjectsOverlayOpen]);
-
-  const heroBlur = scrollProgress * 10;
-  const heroScale = 1 - scrollProgress * 0.06;
-  const heroTranslateY = -scrollProgress * 24;
-  const heroOverlayOpacity = scrollProgress * 0.45;
-  const showTopBanner = scrollProgress > 0.78;
-  const timelineItems = [
-    { date: '2022', title: 'Obtention du bac', detail: 'Validation du baccalauréat et orientation vers l\'informatique.' },
-    { date: '2022 - 2024', title: 'Classe préparatoire intégrée', detail: 'Parcours prépa intégré avec option informatique.' },
-    { date: '2025 - 2027', title: 'Cycle ingénieur Systèmes & Réseaux', detail: 'Spécialisation systèmes et réseaux avec option cybersécurité.' },
-    { date: '2027 - ...', title: 'En construction', detail: 'La suite du parcours est en construction.' },
-  ];
-
-  const professionalProjects = [...project]
-    .sort((a, b) => b.id - a.id);
-
-  const schoolProjects = [...school_project]
-    .sort((a, b) => b.id - a.id);
-
   return (
-    <main className="relative min-h-screen bg-slate-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
-      {isProjectsOverlayOpen && (
-        <div className="fixed inset-0 z-[80] bg-slate-100/95 dark:bg-gray-900/95 backdrop-blur-md">
-          <div className="h-full overflow-y-auto px-4 md:px-20 py-12">
-            <div className="max-w-6xl mx-auto">
-              <div className="flex items-center justify-between gap-4 mb-8">
-                <h2 className="text-3xl md:text-4xl font-bold">Mes projets</h2>
-                <button
-                  type="button"
-                  onClick={() => setIsProjectsOverlayOpen(false)}
-                  className="px-5 py-2.5 rounded-full border border-sky-200 dark:border-gray-700 hover:bg-sky-50 dark:hover:bg-gray-800 transition-colors"
-                >
-                  Fermer
-                </button>
-              </div>
+    <main className="mx-auto max-w-4xl px-5">
+      {/* Présentation */}
+      <section className="flex flex-col-reverse gap-10 py-16 sm:flex-row sm:items-center sm:justify-between sm:py-24">
+        <div className="max-w-xl">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{personalInfo.name}</h1>
+          <p className="mt-3 text-lg text-zinc-700 dark:text-zinc-300">{personalInfo.title}</p>
+          <p className="mt-1 font-medium text-blue-600 dark:text-blue-400">{personalInfo.subtitle}</p>
+          <p className="mt-4 flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+            <MapPin size={14} /> {personalInfo.location}, mobilité possible
+          </p>
 
-              <div className="space-y-10">
-                <section>
-                  <h3 className="text-xl font-semibold mb-4">Projets professionnels</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {professionalProjects.map((project) => (
-                      <ProjectCard key={project.id} project={project} />
-                    ))}
-                  </div>
-                </section>
-
-                <section>
-                  <h3 className="text-xl font-semibold mb-4">Projets scolaires</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {schoolProjects.map((project) => (
-                      <ProjectCard key={project.id} project={project} />
-                    ))}
-                  </div>
-                </section>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div
-        className={`fixed top-0 left-0 right-0 z-50 px-4 md:px-8 py-3 border-b border-sky-200/80 dark:border-gray-700/70 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md transition-all duration-300 ${showTopBanner ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'}`}
-      >
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 text-xs font-bold">
-              KC
-            </span>
-            <p className="font-semibold text-sm md:text-base truncate text-gray-900 dark:text-white">{personalInfo.name}</p>
-          </div>
-          <div className="flex items-center gap-2 md:gap-3">
-            <button
-              type="button"
-              onClick={() => setIsProjectsOverlayOpen(true)}
-              className="px-3 md:px-4 py-2 border border-sky-200 dark:border-gray-700 rounded-full text-xs md:text-sm font-medium hover:bg-sky-50 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5"
-            >
-              Expériences et projets
-            </button>
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="px-3 md:px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-gray-900 rounded-full text-xs md:text-sm font-medium hover:opacity-90 transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-1.5"
+              className="inline-flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
             >
-              Me contacter <ArrowRight size={14} />
+              Me contacter <ArrowRight size={16} />
             </Link>
             <a
               href={personalInfo.cvLink}
               download
-              className="px-3 md:px-4 py-2 border border-sky-200 dark:border-gray-700 rounded-full text-xs md:text-sm font-medium hover:bg-sky-50 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-1.5"
+              className="inline-flex items-center gap-2 rounded-md border border-zinc-300 px-4 py-2.5 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
             >
-              Télécharger CV <Download size={14} />
+              Télécharger le CV <Download size={16} />
             </a>
           </div>
-        </div>
-      </div>
-      
-      {/* 1. HERO SECTION */}
-      <section 
-        className="fixed inset-0 z-0 flex flex-col justify-center items-center text-center px-4 bg-slate-100 dark:bg-gray-900"
-        style={{
-          filter: `blur(${heroBlur}px)`,
-          transform: `translateY(${heroTranslateY}px) scale(${heroScale})`,
-          transformOrigin: 'center top',
-        }}
-      >
-        <div className="relative z-10">
-          <h1 className="text-5xl md:text-7xl font-bold mb-4 tracking-tight animate-fade-up">
-            {personalInfo.name}
-          </h1>
-          <h2 className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 mb-3 max-w-2xl animate-fade-up-delay-1">
-            {personalInfo.title} <br />
-            <span className="text-blue-600 text-shift-hover hover:text-blue-500">{personalInfo.subtitle}</span>
-          </h2>
-          <p className="text-sm md:text-base text-gray-500 dark:text-gray-400 mb-8">
-            Dynamique et curieux, je saurai m'adapter à tout type de situation.
-          </p>
 
-          <div className="flex gap-4 animate-fade-up-delay-2 justify-center">
-            <Link 
-              href="/contact" 
-              className="px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full font-medium hover:opacity-90 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg flex items-center gap-2"
-            >
-              Me contacter <ArrowRight size={18} />
-            </Link>
-            <a 
-              href={personalInfo.cvLink} 
-              download
-              className="px-6 py-3 border border-sky-200 dark:border-gray-700 rounded-full font-medium hover:bg-sky-50 dark:hover:bg-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg flex items-center gap-2"
-            >
-              Télécharger CV <Download size={18} />
+          <div className="mt-6 flex gap-4 text-zinc-500 dark:text-zinc-400">
+            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-zinc-900 dark:hover:text-zinc-100">
+              <Linkedin size={20} />
+            </a>
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-zinc-900 dark:hover:text-zinc-100">
+              <Github size={20} />
+            </a>
+            <a href={`mailto:${personalInfo.email}`} aria-label="Email" className="hover:text-zinc-900 dark:hover:text-zinc-100">
+              <Mail size={20} />
             </a>
           </div>
         </div>
 
-        <div
-          className="absolute inset-0 bg-white dark:bg-gray-900 pointer-events-none"
-          style={{ opacity: heroOverlayOpacity }}
-        />
-      </section>
-
-      <div className="h-screen" aria-hidden="true" />
-
-      <div className="relative z-10 -mt-16 rounded-t-3xl bg-slate-50/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-sky-100/80 dark:border-gray-700/60">
-
-      {/* 2. ABOUT SECTION */}
-      <section className="pt-24 pb-20 px-4 md:px-20 max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        <div className="animate-fade-up">
-          <h2 className="text-3xl font-bold mb-6">À propos</h2>
-          <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300 mb-6">
-            {personalInfo.bio}
-          </p>
-          <div className="bg-sky-50/80 border border-sky-100/90 dark:bg-gray-800 dark:border-gray-700 p-6 rounded-lg interactive-surface">
-            <h3 className="font-bold mb-2">Disponibilité</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              Basé à {personalInfo.location} - mobilité possible selon le projet. Réponse rapide sous 24h.
-            </p>
-          </div>
-        </div>
-        <div className="relative h-80 w-full md:w-80 mx-auto bg-sky-100 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-xl interactive-card animate-soft-float group">
-            {/* PLACEHOLDER IMAGE */}
-            <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-            </div>
-            {/* Décommenter ci-dessous quand tu auras ta photo */}
-            <Image src={personalInfo.photo} alt="Kyllian" fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-zinc-200 bg-zinc-100 sm:h-44 sm:w-44 dark:border-zinc-800 dark:bg-zinc-900">
+          <Image src={personalInfo.photo} alt={`Photo de ${personalInfo.name}`} fill sizes="176px" priority className="object-cover" />
         </div>
       </section>
 
-      {/* 3. TIMELINE HORIZONTALE */}
-      <section className="pb-20 px-4 md:px-20 max-w-6xl mx-auto animate-fade-up">
-        <h2 className="text-3xl font-bold mb-8">Timeline</h2>
+      <Section id="a-propos" title="À propos">
+        <p className="max-w-2xl text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">{personalInfo.bio}</p>
+      </Section>
 
-        <div className="overflow-x-auto pb-4">
-          <div className="relative flex min-w-[920px] gap-6 pt-10">
-            <span className="absolute left-0 right-0 top-4 h-px bg-sky-200 dark:bg-gray-700" />
-
-            {timelineItems.map((item) => (
-              <article
-                key={item.title}
-                className="relative z-10 w-[220px] shrink-0 rounded-xl border border-sky-100/90 dark:border-gray-700/70 bg-white/90 dark:bg-gray-800/70 backdrop-blur-md p-4 shadow-sm"
-              >
-                <span className="absolute -top-[31px] left-4 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-slate-50 dark:ring-gray-900" />
-                <p className="text-xs font-mono text-gray-500 mb-1">{item.date}</p>
-                <h3 className="font-semibold mb-1">{item.title}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300">{item.detail}</p>
-              </article>
-            ))}
-          </div>
+      <Section id="experiences" title="Expériences professionnelles">
+        <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+          {byNewest(project).map((p) => (
+            <ProjectCard key={p.id} project={p} />
+          ))}
         </div>
-      </section>
+      </Section>
 
-      {/* 4. SKILLS SECTION */}
-      <section className="py-20 bg-sky-50/60 dark:bg-gray-800/50">
-        <div className="px-4 md:px-20 max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold mb-10 text-center">Compétences</h2>
-          
-          <div className="space-y-8">
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-sm interactive-card border border-sky-100/90 dark:border-transparent hover:border-blue-300 dark:hover:border-blue-800">
-              <h3 className="text-xl font-bold mb-4 text-blue-600">Savoir-faire Technique</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                {skills.technicalCategories.map((category) => (
-                  <div key={category.title} className="p-4 rounded-lg border border-blue-100 dark:border-blue-900/40 bg-blue-50/40 dark:bg-blue-900/10">
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-blue-500 mb-2">{category.title}</h4>
-                    <ul className="space-y-2">
-                      {category.items.map((skill) => (
-                        <li key={`${category.title}-${skill}`} className="flex items-start gap-2 text-sm transition-transform duration-300 hover:translate-x-1">
-                          <span className="w-2 h-2 mt-1.5 bg-blue-500 rounded-full"></span>
-                          <span>{skill}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+      <Section id="projets" title="Projets d'école">
+        <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+          {byNewest(school_project).map((p) => (
+            <ProjectCard key={p.id} project={p} />
+          ))}
+        </div>
+      </Section>
+
+      <Section id="competences" title="Compétences">
+        <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {skills.technicalCategories.map((category) => (
+            <div key={category.title}>
+              <dt className="mb-2 font-semibold">{category.title}</dt>
+              <dd className="flex flex-wrap gap-1.5">
+                {category.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded border border-zinc-200 px-2 py-0.5 text-sm text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
+                  >
+                    {item}
+                  </span>
                 ))}
-                <div className="p-4 rounded-lg border border-blue-200 dark:border-blue-900/50 bg-blue-100/60 dark:bg-blue-900/20 md:col-span-2 xl:col-span-3">
-                  <h4 className="text-sm font-semibold uppercase tracking-wide text-blue-600 mb-2">Points forts techniques</h4>
-                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {skills.technicalHighlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-sm text-slate-700 dark:text-blue-100">
-                        <span className="w-2 h-2 mt-1.5 bg-blue-500 rounded-full"></span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              </dd>
             </div>
-            
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-sm interactive-card border border-emerald-100 dark:border-transparent hover:border-green-300 dark:hover:border-green-800">
-              <h3 className="text-xl font-bold mb-4 text-green-600">Savoir-être</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {skills.softCategories.map((category) => (
-                  <div key={category.title} className="p-4 rounded-lg border border-green-100 dark:border-green-900/40 bg-green-50/40 dark:bg-green-900/10">
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-green-500 mb-2">{category.title}</h4>
-                    <ul className="space-y-2">
-                      {category.items.map((skill) => (
-                        <li key={`${category.title}-${skill}`} className="flex items-start gap-2 transition-transform duration-300 hover:translate-x-1">
-                          <span className="w-2 h-2 mt-2 bg-green-500 rounded-full"></span>
-                          <span>{skill}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-                <div className="p-4 rounded-lg border border-green-200 dark:border-green-900/50 bg-green-100/60 dark:bg-green-900/20 md:col-span-2">
-                  <h4 className="text-sm font-semibold uppercase tracking-wide text-green-600 mb-2">Points forts humains</h4>
-                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {skills.softHighlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-sm text-slate-700 dark:text-green-100">
-                        <span className="w-2 h-2 mt-1.5 bg-green-500 rounded-full"></span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+          ))}
+        </dl>
+
+        <h3 className="mb-4 mt-12 font-semibold">Savoir-être</h3>
+        <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
+          {skills.softCategories.map((category) => (
+            <div key={category.title}>
+              <dt className="mb-1 text-sm font-medium text-zinc-500 dark:text-zinc-400">{category.title}</dt>
+              <dd>
+                <ul className="space-y-1 text-zinc-700 dark:text-zinc-300">
+                  {category.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
             </div>
-          </div>
-        </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="parcours" title="Parcours">
+        <ol className="space-y-6 border-l border-zinc-200 pl-6 dark:border-zinc-800">
+          {timeline.map((item) => (
+            <li key={item.title} className="relative">
+              <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-blue-600 dark:border-zinc-950" />
+              <p className="text-sm tabular-nums text-zinc-500 dark:text-zinc-400">{item.date}</p>
+              <p className="font-semibold">{item.title}</p>
+              <p className="text-zinc-700 dark:text-zinc-300">{item.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <section className="border-t border-zinc-200 py-16 dark:border-zinc-800">
+        <h2 className="text-2xl font-bold tracking-tight">Un stage ou un contrat pro pour 2026-2027 ?</h2>
+        <p className="mt-2 text-zinc-700 dark:text-zinc-300">Je réponds en général sous 24h.</p>
+        <Link
+          href="/contact"
+          className="mt-6 inline-flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+        >
+          Me contacter <ArrowRight size={16} />
+        </Link>
       </section>
-
-      </div>
-
     </main>
   );
 }

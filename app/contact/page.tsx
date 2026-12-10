@@ -169,177 +169,165 @@ export default function ContactPage() {
     }
   };
 
+  const inputClass =
+    'w-full rounded-md border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500';
+  const labelClass = 'mb-1.5 block text-sm font-medium';
+
   return (
-    <main className="min-h-screen bg-emerald-50 dark:bg-gray-900 py-12 px-4 md:px-20">
-      <div className="max-w-5xl mx-auto">
-        
-        {/* Bouton Retour */}
-        <Link 
-          href="/" 
-          className="flex items-center gap-2 text-slate-500 hover:text-emerald-700 transition mb-12 group"
-        >
-          <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-          Retour au portfolio
-        </Link>
+    <main className="mx-auto max-w-4xl px-5 py-12 sm:py-16">
+      <Link
+        href="/"
+        className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+      >
+        <ArrowLeft size={16} /> Retour au portfolio
+      </Link>
 
-        <h1 className="text-4xl font-bold mb-4 text-white inline-block bg-gradient-to-r from-emerald-700 to-teal-700 dark:from-emerald-700 dark:to-teal-800 px-6 py-3 rounded-2xl gradient-fade-hover animate-fade-up">Me contacter</h1>
-        <p className="text-slate-700 dark:text-gray-300 mb-12 max-w-2xl mt-6">
-          Une opportunité de contrat pro ou de stage pour 2026-2027 ? Une question technique ? 
-          N'hésitez pas à m'envoyer un message via le formulaire ou sur mes réseaux.
-        </p>
+      <h1 className="mt-8 text-3xl font-bold tracking-tight sm:text-4xl">Me contacter</h1>
+      <p className="mt-3 max-w-2xl text-zinc-700 dark:text-zinc-300">
+        Une opportunité de contrat pro ou de stage pour 2026-2027 ? Une question technique ?
+        Écrivez-moi via le formulaire ou directement par email.
+      </p>
 
-        <div className="grid md:grid-cols-2 gap-16">
-          
-          {/* COLONNE GAUCHE : FORMULAIRE */}
-          <section className="animate-fade-up-delay-1">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-emerald-900 bg-emerald-100 border border-emerald-200 dark:text-white dark:bg-gray-600 dark:border-gray-600 px-4 py-2 rounded-lg inline-block">Votre Nom</label>
-                <input 
-                  type="text" 
-                  required
-                  value={formData.name}
-                  placeholder="Jean Dupont"
-                  className="w-full p-3 rounded-lg border border-emerald-200 dark:border-gray-700 bg-emerald-50 dark:bg-gray-800 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-400 focus:ring-2 focus:ring-emerald-500 outline-none transition"
-                  onChange={(e) => setFormData({...formData, name: e.target.value})}
-                />
-              </div>
-              
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-emerald-900 bg-emerald-100 border border-emerald-200 dark:text-white dark:bg-gray-600 dark:border-gray-600 px-4 py-2 rounded-lg inline-block">Votre Email</label>
-                <input 
-                  type="email" 
-                  required
-                  value={formData.email}
-                  placeholder="nom@entreprise.fr"
-                  className="w-full p-3 rounded-lg border border-emerald-200 dark:border-gray-700 bg-emerald-50 dark:bg-gray-800 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-400 focus:ring-2 focus:ring-emerald-500 outline-none transition"
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-emerald-900 bg-emerald-100 border border-emerald-200 dark:text-white dark:bg-gray-600 dark:border-gray-600 px-4 py-2 rounded-lg inline-block">Sujet</label>
-                <input 
-                  type="text" 
-                  required
-                  value={formData.subject}
-                  placeholder="Proposition de stage / Contrat pro ou autre"
-                  className="w-full p-3 rounded-lg border border-emerald-200 dark:border-gray-700 bg-emerald-50 dark:bg-gray-800 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-400 focus:ring-2 focus:ring-emerald-500 outline-none transition"
-                  onChange={(e) => setFormData({...formData, subject: e.target.value})}
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-emerald-900 bg-emerald-100 border border-emerald-200 dark:text-white dark:bg-gray-600 dark:border-gray-600 px-4 py-2 rounded-lg inline-block">Message</label>
-                <textarea 
-                  required
-                  rows={5}
-                  value={formData.message}
-                  placeholder="Bonjour Kyllian, j'aimerais échanger avec vous concernant..."
-                  className="w-full p-3 rounded-lg border border-emerald-200 dark:border-gray-700 bg-emerald-50 dark:bg-gray-800 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-400 focus:ring-2 focus:ring-emerald-500 outline-none transition"
-                  onChange={(e) => setFormData({...formData, message: e.target.value})}
-                ></textarea>
-              </div>
-
-              <div className="rounded-lg border border-emerald-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3">
-                {turnstileSiteKey ? (
-                  <div ref={turnstileContainerRef} />
-                ) : (
-                  <p className="text-sm text-red-600 dark:text-red-300">
-                    Captcha non configure. Ajoute NEXT_PUBLIC_TURNSTILE_SITE_KEY dans l'environnement.
-                  </p>
-                )}
-              </div>
-
-              {submitStatus && (
-                <div
-                  className={`rounded-lg border p-3 text-sm ${
-                    submitStatus.type === 'success'
-                      ? 'border-green-300 bg-green-50 text-green-700 dark:border-green-800 dark:bg-green-950/40 dark:text-green-200'
-                      : 'border-red-300 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-950/40 dark:text-red-200'
-                  }`}
-                >
-                  {submitStatus.message}
-                </div>
-              )}
-
-              <button 
-                type="submit"
-                disabled={isSending || !turnstileToken || !turnstileSiteKey}
-                className="w-full py-4 bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white rounded-lg font-bold flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl shadow-lg shadow-emerald-700/20"
-              >
-                {isSending ? 'Envoi en cours...' : 'Envoyer le message'} <Send size={18} />
-              </button>
-            </form>
-          </section>
-
-          {/* COLONNE DROITE : INFOS & LIENS */}
-          <section className="space-y-10 animate-fade-up-delay-2">
+      <div className="mt-12 grid gap-12 md:grid-cols-[1fr_16rem]">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <h3 className="text-xl font-bold mb-6 text-white inline-block bg-emerald-700 dark:bg-emerald-700 px-5 py-2 rounded-xl">Coordonnées</h3>
-              <div className="space-y-4">
-                <div className="flex items-center gap-4 text-slate-700 dark:text-gray-200 interactive-surface p-3 rounded-xl border border-emerald-200 bg-emerald-100/70 dark:border-gray-700 dark:bg-gray-800/60">
-                  <div className="p-3 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-lg transition-transform duration-300 hover:scale-110">
-                    <Mail size={20} />
-                  </div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-medium">{personalInfo.email}</span>
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-md border border-emerald-300 dark:border-gray-600 hover:bg-emerald-200 dark:hover:bg-gray-700 transition"
-                    >
-                      {copiedEmail ? <Check size={14} /> : <Copy size={14} />} {copiedEmail ? 'Copié' : 'Copier'}
-                    </button>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4 text-slate-700 dark:text-gray-200 interactive-surface p-3 rounded-xl border border-emerald-200 bg-emerald-100/70 dark:border-gray-700 dark:bg-gray-800/60">
-                  <div className="p-3 bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-lg transition-transform duration-300 hover:scale-110">
-                    <School size={20} />
-                  </div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-medium">{personalInfo.emailecole}</span>
-                    <button
-                      type="button"
-                      onClick={handleCopySchoolEmail}
-                      className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-md border border-emerald-300 dark:border-gray-600 hover:bg-emerald-200 dark:hover:bg-gray-700 transition"
-                    >
-                      {copiedSchoolEmail ? <Check size={14} /> : <Copy size={14} />} {copiedSchoolEmail ? 'Copié' : 'Copier'}
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <label htmlFor="name" className={labelClass}>Nom</label>
+              <input
+                id="name"
+                type="text"
+                required
+                autoComplete="name"
+                value={formData.name}
+                placeholder="Jean Dupont"
+                className={inputClass}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              />
             </div>
-
             <div>
-              <h3 className="text-xl font-bold mb-6 text-white inline-block bg-teal-700 dark:bg-teal-700 px-5 py-2 rounded-xl">Réseaux Sociaux</h3>
-              <div className="flex gap-4">
-                <a 
-                  href={`${personalInfo.linkedin}`} 
-                  target="_blank"
-                  className="p-5 bg-emerald-700 hover:bg-emerald-800 rounded-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1 shadow-lg"
-                >
-                  <Linkedin size={32} className="text-white" strokeWidth={2.5} />
-                </a>
-                <a 
-                  href={`${personalInfo.github}`} 
-                  target="_blank"
-                  className="p-5 bg-teal-700 dark:bg-gray-200 hover:bg-teal-800 dark:hover:bg-white rounded-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1 shadow-lg"
-                >
-                  <Github size={32} className="text-white dark:text-gray-900" strokeWidth={2.5} />
-                </a>
-              </div>
+              <label htmlFor="email" className={labelClass}>Email</label>
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={formData.email}
+                placeholder="nom@entreprise.fr"
+                className={inputClass}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              />
             </div>
+          </div>
 
-            <div className="p-6 bg-emerald-100/70 dark:bg-gray-800 rounded-2xl border border-dashed border-emerald-300 dark:border-gray-600 interactive-card">
-              <p className="text-sm italic text-slate-700 dark:text-gray-300">
-                Basé à {personalInfo.location}, je suis mobile et prêt à relever de nouveaux défis dans toute la manche ! N'hésitez pas à me contacter pour discuter de vos projets ou opportunités.
-              </p>
-            </div>
+          <div>
+            <label htmlFor="subject" className={labelClass}>Sujet</label>
+            <input
+              id="subject"
+              type="text"
+              required
+              value={formData.subject}
+              placeholder="Proposition de stage, contrat pro..."
+              className={inputClass}
+              onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+            />
+          </div>
 
-          </section>
+          <div>
+            <label htmlFor="message" className={labelClass}>Message</label>
+            <textarea
+              id="message"
+              required
+              rows={6}
+              value={formData.message}
+              placeholder="Bonjour Kyllian, j'aimerais échanger avec vous concernant..."
+              className={inputClass}
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+            />
+          </div>
 
-        </div>
+          {turnstileSiteKey ? (
+            <div ref={turnstileContainerRef} />
+          ) : (
+            <p className="text-sm text-red-600 dark:text-red-400">
+              Captcha non configuré. Ajoute NEXT_PUBLIC_TURNSTILE_SITE_KEY dans l'environnement.
+            </p>
+          )}
+
+          {submitStatus && (
+            <p
+              role="status"
+              className={`rounded-md border px-3 py-2 text-sm ${
+                submitStatus.type === 'success'
+                  ? 'border-green-300 bg-green-50 text-green-800 dark:border-green-900 dark:bg-green-950 dark:text-green-200'
+                  : 'border-red-300 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200'
+              }`}
+            >
+              {submitStatus.message}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={isSending || !turnstileToken || !turnstileSiteKey}
+            className="inline-flex items-center gap-2 rounded-md bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+          >
+            {isSending ? 'Envoi en cours...' : 'Envoyer le message'} <Send size={16} />
+          </button>
+        </form>
+
+        <aside className="space-y-8 text-sm">
+          <div>
+            <h2 className="mb-3 font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Email</h2>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-2">
+                <Mail size={16} className="mt-0.5 shrink-0 text-zinc-500" />
+                <div>
+                  <a href={`mailto:${personalInfo.email}`} className="break-all hover:underline">{personalInfo.email}</a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="mt-1 flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+                  >
+                    {copiedEmail ? <Check size={12} /> : <Copy size={12} />} {copiedEmail ? 'Copié' : 'Copier'}
+                  </button>
+                </div>
+              </li>
+              <li className="flex items-start gap-2">
+                <School size={16} className="mt-0.5 shrink-0 text-zinc-500" />
+                <div>
+                  <a href={`mailto:${personalInfo.emailecole}`} className="break-all hover:underline">{personalInfo.emailecole}</a>
+                  <button
+                    type="button"
+                    onClick={handleCopySchoolEmail}
+                    className="mt-1 flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+                  >
+                    {copiedSchoolEmail ? <Check size={12} /> : <Copy size={12} />} {copiedSchoolEmail ? 'Copié' : 'Copier'}
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-3 font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Réseaux</h2>
+            <ul className="space-y-2">
+              <li>
+                <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:underline">
+                  <Linkedin size={16} className="text-zinc-500" /> LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:underline">
+                  <Github size={16} className="text-zinc-500" /> GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <p className="text-zinc-600 dark:text-zinc-400">
+            Basé à {personalInfo.location}, mobile selon le projet.
+          </p>
+        </aside>
       </div>
     </main>
   );
